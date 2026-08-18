@@ -57,6 +57,19 @@ type Interrupt interface {
 	Serialize() ([]byte, error)
 }
 
+// ResumableInterrupt exposes command-level progress so the orchestrator can
+// preserve the Python agent's indexed completion markers across retries.
+type ResumableInterrupt interface {
+	Interrupt
+	OperationCount() int
+	RunPending(
+		context.Context,
+		execution.Config,
+		[]bool,
+		func(int) error,
+	) (execution.Status, error)
+}
+
 func validateRun(ctx context.Context, config execution.Config, interruptType InterruptType) error {
 	if ctx == nil {
 		return errors.New("running interrupt: context is nil")

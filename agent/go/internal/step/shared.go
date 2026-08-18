@@ -192,6 +192,7 @@ func runStep(
 		command.WithEnvironment(environment),
 		command.WithStdout(config.Stdout()),
 		command.WithStderr(config.Stderr()),
+		command.WithRequiredPermissions(0o111),
 	)
 
 	result, err := runner.Run(ctx, cmd)
